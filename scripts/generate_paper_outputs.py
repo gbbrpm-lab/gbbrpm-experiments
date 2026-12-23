@@ -902,15 +902,15 @@ def run_legacy_target() -> None:
         "generator": "scripts/generate_paper_outputs.py",
         "deterministic_layout_seed": 41,
         "input_sha256": {
-            str(path.relative_to(ROOT)): sha256(require(path)) for path in inputs
+            path.relative_to(ROOT).as_posix(): sha256(require(path)) for path in inputs
         },
         "layer1_paper_alignment": layer1_stats,
         "figures": [
-            {"path": str(path.relative_to(ROOT)), "sha256": sha256(path)}
+            {"path": path.relative_to(ROOT).as_posix(), "sha256": sha256(path)}
             for path in sorted(figure_paths)
         ],
         "tables": [
-            {"path": str(path.relative_to(ROOT)), "sha256": sha256(path)}
+            {"path": path.relative_to(ROOT).as_posix(), "sha256": sha256(path)}
             for path in sorted(table_paths)
         ],
         "interpretation_boundary": (
@@ -927,7 +927,7 @@ def run_legacy_target() -> None:
     )
     print(
         f"Generated {len(figure_paths)} figure files, {len(table_paths)} LaTeX "
-        f"tables, and {manifest_path.relative_to(ROOT)}"
+        f"tables, and {manifest_path.relative_to(ROOT).as_posix()}"
     )
 
 

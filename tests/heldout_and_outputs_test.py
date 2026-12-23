@@ -52,12 +52,36 @@ FORBIDDEN_GIT_PATTERNS: tuple[str, ...] = (
 )
 
 
+TEXT_EOL_AWARE_SUFFIXES: frozenset[str] = frozenset({".csv", ".json", ".txt", ".tex"})
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _sha256_matches_with_eol_awareness(path: Path, expected_hash: str) -> bool:
+    """Return True if raw SHA-256 matches, or exact LF/CRLF-normalized SHA-256 matches on text files.
+
+    ``results/paper_v2/paper_v2_manifest.json`` recorded Windows CRLF digests for
+    seven ``results/heldout_eval/*`` CSV/JSON files prior to ``.gitattributes``
+    normalizing tracked text files to LF on checkout. Checking raw bytes first
+    and accepting exact LF/CRLF-normalized SHA-256 parity preserves full
+    cryptographic verification without mutating any frozen v2.0.0 artifact.
+    """
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected_hash:
+        return True
+    if path.suffix.lower() not in TEXT_EOL_AWARE_SUFFIXES:
+        return False
+    lf_bytes = raw.replace(b"\r\n", b"\n")
+    if hashlib.sha256(lf_bytes).hexdigest() == expected_hash:
+        return True
+    crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+    return hashlib.sha256(crlf_bytes).hexdigest() == expected_hash
 
 
 def test_heldout_csv_row_counts_and_seed_coverage() -> None:
@@ -158,7 +182,9 @@ def test_paper_v2_manifest_full_sha256_parity_and_inventory() -> None:
     for rel_path, expected_hash in input_hashes.items():
         abs_path = REPO_ROOT / rel_path
         assert abs_path.is_file(), f"Missing hashed input: {rel_path}"
-        assert _sha256(abs_path) == expected_hash, f"Input SHA-256 mismatch: {rel_path}"
+        assert _sha256_matches_with_eol_awareness(abs_path, expected_hash), (
+            f"Input SHA-256 mismatch (raw and CRLF/LF-normalized): {rel_path}"
+        )
 
     # Verify both targets: 8 stems x 2 formats = 16 figures, 7 tables each
     assert manifest["counts"]["thesis_figures"] == 16

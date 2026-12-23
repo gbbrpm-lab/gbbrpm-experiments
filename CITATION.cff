@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this software or benchmark suite, please cite it using the metadata from this file."
+title: "GBBRPM: Receiving-State Risk Brackets and Two-Stage Deterministic Certified Top-k Screening on Directed Acyclic Graphs"
+abstract: >-
+  Reproducible experiment, benchmark, and publication-artifact package for the
+  Graph-Based Bounded Risk Propagation Model (GBBRPM) and Two-Stage
+  Deterministic Certified Top-k Screening on directed acyclic graphs (DAGs).
+  Includes the immutable v2.0.0-protocol-freeze engine, vectorized bit-packed
+  Monte Carlo and exact reference solvers, 4,316 primary scenarios (88.86
+  billion edge-trials), 48 independent 10^6-trial precision audits, sparse and
+  dense CSR scalability benchmarks, public Express 4.18.2 software dependency
+  case, non-restricted aggregate cross-domain summaries, and one-command
+  reproducibility verification. Zero restricted third-party or FOI datasets are
+  included in this archive.
+version: "2.0.1"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/gbbrpm-lab/gbbrpm-experiments"
+url: "https://github.com/gbbrpm-lab/gbbrpm-experiments"
+keywords:
+  - directed acyclic graphs
+  - risk propagation
+  - receiving-state bounds
+  - certified top-k screening
+  - reconvergence dependence
+  - reproducible benchmark
+  - network reliability
+authors:
+  - family-names: "Espina"
+    given-names: "John Cyril G."
+    email: "espina.johncyril@ustp.edu.ph"
+    affiliation: "Department of Computer Science, College of Information Technology and Computing, University of Science and Technology of Southern Philippines"
+  - family-names: "Anino"
+    given-names: "Glenn Mark R."
+    affiliation: "Department of Computer Science, College of Information Technology and Computing, University of Science and Technology of Southern Philippines"
+  - family-names: "Antonio"
+    given-names: "Den Jester B."
+    affiliation: "Department of Computer Science, College of Information Technology and Computing, University of Science and Technology of Southern Philippines"
+  - family-names: "Casia"
+    given-names: "John Jaybird L."
+    affiliation: "Department of Computer Science, College of Information Technology and Computing, University of Science and Technology of Southern Philippines"
+  - family-names: "Flores"
+    given-names: "Sophia Marie M."
+    affiliation: "Department of Computer Science, College of Information Technology and Computing, University of Science and Technology of Southern Philippines"
+  - family-names: "Landicho"
+    given-names: "Junar A."
+    affiliation: "Department of Computer Science, College of Information Technology and Computing, University of Science and Technology of Southern Philippines"
+  - family-names: "Matias"
+    given-names: "Junrie"
+    affiliation: "Department of Computer Science, Caraga State University"
